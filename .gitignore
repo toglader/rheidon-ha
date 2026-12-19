@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build artifacts / release archives
+*.zip
+build/
+dist/
+
+# Local field evidence (may contain account/device identifiers, LAN IPs, etc.)
+evidence/
+
+# Untrusted reverse-engineering artifacts (APK) — do not commit
+artifacts/
+
+# OS / editor
+.DS_Store
+*.swp
+*~

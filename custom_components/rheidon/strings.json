@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Rheidon",
+        "description": "Enter the email and password for your official Rheidon+ account (the same credentials you use in the app).",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Select charger",
+        "description": "Choose the charger to control.",
+        "data": {
+          "device_no": "Charger"
+        }
+      }
+    },
+    "error": {
+      "missing_credentials": "Email and password are required",
+      "invalid_auth": "Invalid email or password",
+      "cannot_connect": "Could not reach the Rheidon cloud",
+      "no_devices": "No chargers found on this account",
+      "unknown": "Unexpected error"
+    }
+  }
+}

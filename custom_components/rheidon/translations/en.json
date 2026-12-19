@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Rheidon",
+        "description": "Enter the email and password for your official Rheidon+ account (the same credentials you use in the app).",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Select charger",
+        "description": "Choose the charger to control.",
+        "data": {
+          "device_no": "Charger"
+        }
+      }
+    },
+    "error": {
+      "missing_credentials": "Email and password are required",
+      "invalid_auth": "Invalid email or password",
+      "cannot_connect": "Could not reach the Rheidon cloud",
+      "no_devices": "No chargers found on this account",
+      "unknown": "Unexpected error"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power": { "name": "Charging power L1" },
+      "power_total": { "name": "Charging power" },
+      "power_p2": { "name": "Charging power L2" },
+      "power_p3": { "name": "Charging power L3" },
+      "voltage": { "name": "Voltage L1" },
+      "voltage_p2": { "name": "Voltage L2" },
+      "voltage_p3": { "name": "Voltage L3" },
+      "energy": { "name": "Energy" },
+      "progress": { "name": "Charge progress" },
+      "status": { "name": "Status code" },
+      "charging_state": { "name": "Charging state" },
+      "max_current": { "name": "Max current" },
+      "firmware": { "name": "Firmware" },
+      "ip_address": { "name": "IP address" },
+      "last_report_time": { "name": "Last report time" },
+      "temperature_status": { "name": "Temperature status" }
+    },
+    "binary_sensor": {
+      "online": { "name": "Online" },
+      "charging": { "name": "Charging" },
+      "fault": { "name": "Fault" }
+    },
+    "number": {
+      "charge_current": { "name": "Charge current" },
+      "charge_delay_minutes": { "name": "Charge delay" }
+    },
+    "select": {
+      "charge_mode": { "name": "Charge mode" }
+    },
+    "switch": {
+      "plug_now": { "name": "Plug now" }
+    },
+    "button": {
+      "start_charging": { "name": "Start charging" },
+      "stop_charging": { "name": "Stop charging" }
+    }
+  }
+}
