@@ -1,0 +1,7 @@
+{
+  "name": "Rheidon EV Charger",
+  "content_in_root": false,
+  "domains": ["rheidon"],
+  "homeassistant": "2024.1.0",
+  "render_readme": true
+}
