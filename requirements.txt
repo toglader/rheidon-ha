@@ -1,3 +1,0 @@
-# Optional BLE support (scan/probe/control). The `probe` and `ocpp listen` commands
-# use only the Python standard library.
-bleak>=0.22
