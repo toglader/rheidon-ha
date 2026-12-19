@@ -8,6 +8,19 @@ A Home Assistant custom integration for the Rheidon WB500-11K / WB500-11K-C-EU w
 
 ## Installation
 
+### Option 1: HACS (recommended)
+
+1. In Home Assistant, open **HACS** from the sidebar → **Integrations**.
+2. Click the **three-dot menu (⋮)** in the top-right → **Custom repositories**.
+3. Fill in the dialog:
+   - **Repository**: `https://github.com/toglader/rheidon-ha`
+   - **Category**: `Integration`
+4. Click **Add**, then search for **"Rheidon EV Charger"** and click **Download**.
+5. Restart Home Assistant when HACS asks.
+6. Go to **Settings → Devices & services → Add integration** → **"Rheidon EV Charger"**.
+
+### Option 2: Manual
+
 1. Copy the `custom_components/rheidon` folder into your Home Assistant config directory:
 
    ```
@@ -15,11 +28,12 @@ A Home Assistant custom integration for the Rheidon WB500-11K / WB500-11K-C-EU w
    ```
 
 2. Restart Home Assistant.
-
 3. Go to **Settings → Devices & services → Add integration** and search for
    **"Rheidon EV Charger"**.
 
-4. Enter your Rheidon+ account email and password, then select your charger.
+### Configure
+
+Enter your Rheidon+ account email and password, then select your charger.
 
 ## Requirements
 
