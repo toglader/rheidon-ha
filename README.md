@@ -2,7 +2,7 @@
 
 A Home Assistant custom integration for the Rheidon WB500-11K / WB500-11K-C-EU wallbox.
 
-> **Version 1.0.3**
+> **Version 1.0.4**
 
 > ⚠️ **Cloud-based.** This integration controls the charger through the official Rheidon
 > cloud (`api.rheidon-tech.com`). It requires an internet connection and a Rheidon+
