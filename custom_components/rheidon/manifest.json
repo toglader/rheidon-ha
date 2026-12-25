@@ -6,5 +6,5 @@
   "documentation": "https://github.com/toglader/rheidon-ha",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/toglader/rheidon-ha/issues",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
