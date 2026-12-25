@@ -1,0 +1,25 @@
+name: Sync to Gitea
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    name: Push mirror to Gitea
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push branches and tags to Gitea
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          git remote add gitea "https://teg:${GITEA_TOKEN}@gitea.diodi.net/teg/${{ github.event.repository.name }}.git"
+          git push gitea --all
+          git push gitea --tags
