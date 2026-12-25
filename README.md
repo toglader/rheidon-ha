@@ -2,7 +2,7 @@
 
 A Home Assistant custom integration for the Rheidon WB500-11K / WB500-11K-C-EU wallbox.
 
-> **Version 1.0.4**
+> **Version 1.0.5**
 
 > ⚠️ **Cloud-based.** This integration controls the charger through the official Rheidon
 > cloud (`api.rheidon-tech.com`). It requires an internet connection and a Rheidon+
@@ -58,11 +58,6 @@ Enter your Rheidon+ account email and password, then select your charger.
 | `button` | Start charging, Stop charging |
 
 The coordinator polls the charger every 30 seconds.
-
-## Mirrors
-
-- GitHub: <https://github.com/toglader/rheidon-ha>
-- Gitea: <https://gitea.diodi.net/teg/rheidon-ha> (synced in both directions)
 
 ## License
 
