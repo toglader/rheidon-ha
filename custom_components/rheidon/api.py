@@ -34,9 +34,17 @@ PATH_PLUG_NOW = "/app-api/rt/rt-device/editPlugNow"
 class RheidonApiError(Exception):
     """Base error for the Rheidon cloud API."""
 
+    def __init__(self, message: str, *, code: str | None = None) -> None:
+        super().__init__(message)
+        self.code = code
+
 
 class RheidonAuthError(RheidonApiError):
     """The bearer token is missing or no longer valid (HTTP 401)."""
+
+
+class RheidonInvalidCredentialsError(RheidonApiError):
+    """Login was rejected: the username or password is not accepted."""
 
 
 class RheidonClient:
@@ -113,7 +121,10 @@ class RheidonClient:
         if not ok:
             msg = envelope.get("msg") or envelope.get("message") or f"API error code {code}"
             suffix = f" [code {code}]" if code not in (None, "", "200") else ""
-            raise RheidonApiError(f"{path}: {msg}{suffix}")
+            raise RheidonApiError(
+                f"{path}: {msg}{suffix}",
+                code=str(code) if code not in (None, "", "200") else None,
+            )
 
         return envelope.get("data")
 
@@ -121,17 +132,27 @@ class RheidonClient:
     async def login(self) -> dict[str, Any]:
         """Log in with username/password and keep the returned bearer token."""
         if not self.username or not self.password:
-            raise RheidonAuthError("username and password are required to log in")
-        data = await self._request(
-            "POST",
-            PATH_LOGIN,
-            json_body={
-                "loginType": "PHONE_EMAIL",
-                "password": self.password,
-                "userName": self.username,
-            },
-            auth=False,
-        )
+            raise RheidonInvalidCredentialsError("username and password are required to log in")
+        try:
+            data = await self._request(
+                "POST",
+                PATH_LOGIN,
+                json_body={
+                    "loginType": "PHONE_EMAIL",
+                    "password": self.password,
+                    "userName": self.username,
+                },
+                auth=False,
+            )
+        except RheidonAuthError as exc:
+            raise RheidonInvalidCredentialsError(f"login rejected: {exc}") from exc
+        except RheidonApiError as exc:
+            # The login endpoint answers a wrong password with HTTP 200 and a
+            # business error code rather than an HTTP 401; treat any such
+            # rejection as invalid credentials so callers can prompt for re-auth.
+            if exc.code:
+                raise RheidonInvalidCredentialsError(f"login rejected: {exc}") from exc
+            raise
         if not isinstance(data, dict):
             raise RheidonApiError("unexpected login response")
         token = data.get("token")

@@ -15,6 +15,14 @@
         "data": {
           "device_no": "Charger"
         }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate with Rheidon",
+        "description": "Your Rheidon credentials were rejected. Update your password to continue.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -23,6 +31,9 @@
       "cannot_connect": "Could not reach the Rheidon cloud",
       "no_devices": "No chargers found on this account",
       "unknown": "Unexpected error"
+    },
+    "abort": {
+      "reauth_successful": "Re-authentication was successful"
     }
   },
   "entity": {
@@ -42,12 +53,24 @@
       "firmware": { "name": "Firmware" },
       "ip_address": { "name": "IP address" },
       "last_report_time": { "name": "Last report time" },
-      "temperature_status": { "name": "Temperature status" }
+      "temperature_status": { "name": "Temperature status" },
+      "pv_mode": { "name": "PV mode" },
+      "phase": { "name": "Phase" },
+      "home_total_current": { "name": "Home total current" },
+      "ac500_current_power": { "name": "AC500 power" },
+      "ac500_charged_energy": { "name": "AC500 energy" },
+      "charge_start_time": { "name": "Charge start time" },
+      "charge_end_time": { "name": "Charge end time" },
+      "time_zone": { "name": "Time zone" },
+      "netmask": { "name": "Netmask" }
     },
     "binary_sensor": {
       "online": { "name": "Online" },
       "charging": { "name": "Charging" },
-      "fault": { "name": "Fault" }
+      "fault": { "name": "Fault" },
+      "pv_enabled": { "name": "PV enabled" },
+      "ac500_pair": { "name": "AC500 paired" },
+      "net_switch": { "name": "Network switch" }
     },
     "number": {
       "charge_current": { "name": "Charge current" },

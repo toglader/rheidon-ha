@@ -166,6 +166,67 @@ SENSOR_TYPES: tuple[RheidonSensorDescription, ...] = (
         field="temperatureStatus",
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    RheidonSensorDescription(
+        key="pv_mode",
+        translation_key="pv_mode",
+        field="pvMode",
+    ),
+    RheidonSensorDescription(
+        key="phase",
+        translation_key="phase",
+        field="phase",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    RheidonSensorDescription(
+        key="home_total_current",
+        translation_key="home_total_current",
+        field="homeTotalCurrent",
+        device_class=SensorDeviceClass.CURRENT,
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    RheidonSensorDescription(
+        key="ac500_current_power",
+        translation_key="ac500_current_power",
+        field="ac500CurrentPower",
+        device_class=SensorDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    RheidonSensorDescription(
+        key="ac500_charged_energy",
+        translation_key="ac500_charged_energy",
+        field="ac500ChargedEnergy",
+        device_class=SensorDeviceClass.ENERGY,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    RheidonSensorDescription(
+        key="charge_start_time",
+        translation_key="charge_start_time",
+        field="chargeStartTime",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    RheidonSensorDescription(
+        key="charge_end_time",
+        translation_key="charge_end_time",
+        field="chargeEndTime",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    RheidonSensorDescription(
+        key="time_zone",
+        translation_key="time_zone",
+        field="timeZone",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    RheidonSensorDescription(
+        key="netmask",
+        translation_key="netmask",
+        field="netmask",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
 )
 
 

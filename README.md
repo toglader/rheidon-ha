@@ -2,7 +2,7 @@
 
 A Home Assistant custom integration for the Rheidon WB500-11K / WB500-11K-C-EU wallbox.
 
-> **Version 1.0.5**
+> **Version 1.0.6**
 
 > ⚠️ **Cloud-based.** This integration controls the charger through the official Rheidon
 > cloud (`api.rheidon-tech.com`). It requires an internet connection and a Rheidon+
@@ -50,8 +50,8 @@ Enter your Rheidon+ account email and password, then select your charger.
 
 | Domain | Entities |
 | --- | --- |
-| `binary_sensor` | Online, Charging, Fault |
-| `sensor` | Charging power (total, L1/L2/L3), Voltage (L1/L2/L3), Energy, Charge progress, Status, Firmware, IP address |
+| `binary_sensor` | Online, Charging, Fault, PV enabled, AC500 paired, Network switch |
+| `sensor` | Charging power (total, L1/L2/L3), Voltage (L1/L2/L3), Energy, Charge progress, Status, Firmware, IP address, PV mode, Phase, Home total current, AC500 power, AC500 energy, Charge start/end time, Time zone, Netmask |
 | `number` | Charge current (6–16 A), Charge delay (0–720 min) |
 | `select` | Charge mode (ECO / MAX / Manual / Plug Now) |
 | `switch` | Plug now |

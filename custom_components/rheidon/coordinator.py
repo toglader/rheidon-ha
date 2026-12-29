@@ -8,10 +8,10 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import RheidonAuthError, RheidonClient
+from .api import RheidonAuthError, RheidonClient, RheidonInvalidCredentialsError
 from .const import CONF_BIND_ID, CONF_DEVICE_MODEL, CONF_DEVICE_NAME, CONF_DEV_ID, CONF_DEVICE_NO, CONF_PASSWORD, CONF_USERNAME, DEFAULT_POLL_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -54,6 +54,13 @@ class RheidonCoordinator(DataUpdateCoordinator):
                 # Token expired: force a fresh login and retry once.
                 self.api.token = None
                 return await self._fetch()
+        except RheidonInvalidCredentialsError as exc:
+            # Rejected credentials (e.g. password changed): ask the user to
+            # re-authenticate instead of retrying the same password forever.
+            raise ConfigEntryAuthFailed(str(exc)) from exc
+        except RheidonAuthError as exc:
+            # The token was still rejected right after a fresh login.
+            raise ConfigEntryAuthFailed(str(exc)) from exc
         except Exception as exc:  # noqa: BLE001
             raise UpdateFailed(f"error updating {self.device_no}: {exc}") from exc
 

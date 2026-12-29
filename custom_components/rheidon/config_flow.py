@@ -12,7 +12,7 @@ from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import RheidonApiError, RheidonAuthError, RheidonClient
+from .api import RheidonApiError, RheidonAuthError, RheidonClient, RheidonInvalidCredentialsError
 from .const import (
     CONF_BIND_ID,
     CONF_DEVICE_MODEL,
@@ -52,7 +52,7 @@ class RheidonConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 try:
                     await client.login()
                     devices = await client.list_devices()
-                except RheidonAuthError:
+                except (RheidonInvalidCredentialsError, RheidonAuthError):
                     _LOGGER.warning("Rheidon login rejected (invalid credentials)")
                     errors["base"] = "invalid_auth"
                 except RheidonApiError as exc:
@@ -75,6 +75,74 @@ class RheidonConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_USERNAME): selector.TextSelector(
+                        selector.TextSelectorConfig(type=selector.TextSelectorType.EMAIL)
+                    ),
+                    vol.Required(CONF_PASSWORD): selector.TextSelector(
+                        selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+                    ),
+                }
+            ),
+            errors=errors,
+        )
+
+    async def async_step_reauth(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        """Re-authenticate after the Rheidon cloud rejects the stored password.
+
+        The first invocation receives the stored entry data, so delegate to a
+        confirm step that actually collects the new credentials.
+        """
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Collect and verify new credentials, then update the existing entry."""
+        entry = self.hass.config_entries.async_get_entry(
+            self.context.get("entry_id")
+        )
+        errors: dict[str, str] = {}
+        current_username = ""
+        if entry is not None:
+            current_username = str(entry.data.get(CONF_USERNAME) or "")
+
+        if user_input is not None:
+            username = (user_input.get(CONF_USERNAME) or "").strip()
+            password = user_input.get(CONF_PASSWORD) or ""
+            if not username or not password:
+                errors["base"] = "missing_credentials"
+            else:
+                client = RheidonClient(
+                    async_get_clientsession(self.hass),
+                    username=username,
+                    password=password,
+                )
+                try:
+                    await client.login()
+                except (RheidonInvalidCredentialsError, RheidonAuthError):
+                    _LOGGER.warning("Rheidon reauth login rejected (invalid credentials)")
+                    errors["base"] = "invalid_auth"
+                except RheidonApiError as exc:
+                    _LOGGER.warning("Rheidon reauth login failed: %s", exc)
+                    errors["base"] = "cannot_connect"
+                except Exception as exc:  # noqa: BLE001
+                    _LOGGER.exception("Unexpected error during Rheidon reauth")
+                    errors["base"] = "unknown"
+                else:
+                    if entry is not None:
+                        new_data = {
+                            **entry.data,
+                            CONF_USERNAME: username,
+                            CONF_PASSWORD: password,
+                        }
+                        self.hass.config_entries.async_update_entry(entry, data=new_data)
+                        await self.hass.config_entries.async_reload(entry.entry_id)
+                    return self.async_abort(reason="reauth_successful")
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_USERNAME, default=current_username): selector.TextSelector(
                         selector.TextSelectorConfig(type=selector.TextSelectorType.EMAIL)
                     ),
                     vol.Required(CONF_PASSWORD): selector.TextSelector(
