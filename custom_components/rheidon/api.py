@@ -18,6 +18,13 @@ _LOGGER = logging.getLogger(__name__)
 
 _OK_CODES = {"200", "20001"}
 
+# Business error codes the official Rheidon+ app classifies as "登录失效"
+# (login invalid) and logs the user out on. A login rejected with one of these
+# means the stored credentials are no longer accepted, so Home Assistant should
+# ask the user to re-authenticate. Any other business error code is treated as
+# a transient/connection failure (retried) rather than forcing a reauth prompt.
+_AUTH_REJECT_CODES = frozenset({"A00004", "A00006", "A00007", "U0230"})
+
 PATH_LOGIN = "/app-api/user/login"
 PATH_LIST2 = "/app-api/rt/rt-device-bind-user/list2"
 PATH_LIST = "/app-api/rt/rt-device-bind-user/list"
@@ -148,9 +155,11 @@ class RheidonClient:
             raise RheidonInvalidCredentialsError(f"login rejected: {exc}") from exc
         except RheidonApiError as exc:
             # The login endpoint answers a wrong password with HTTP 200 and a
-            # business error code rather than an HTTP 401; treat any such
-            # rejection as invalid credentials so callers can prompt for re-auth.
-            if exc.code:
+            # business error code rather than an HTTP 401. Only map the codes
+            # the official app treats as "login invalid"; leave other codes
+            # (e.g. a temporary server error) as connection errors so they are
+            # retried instead of prompting the user to re-authenticate.
+            if exc.code in _AUTH_REJECT_CODES:
                 raise RheidonInvalidCredentialsError(f"login rejected: {exc}") from exc
             raise
         if not isinstance(data, dict):
